@@ -375,7 +375,7 @@ __artifacts_v2__ = {
                        "sample's provenance and the model it maps to.",
         "author": "@KevinPagano3",
         "creation_date": "2023-10-06",
-        "last_update_date": "2025-10-13",
+        "last_update_date": "2026-12-15",
         "requirements": "none",
         "category": "Health & Fitness",
         "notes": "",
@@ -454,6 +454,41 @@ __artifacts_v2__ = {
             "iphone14plus_ios18": "iOS 18.0 | 2 rows",
         }
     },
+    "health_quantity_samples_type_9": {
+        "name": "Health - Quantity Samples (data type 9)",
+        "description": "Quantity samples of data type 9 from the samples table of "
+                       "healthdb_secure.sqlite, with start and end, the stored value, "
+                       "duration and the origin product type recorded in the sample's "
+                       "provenance and the model it maps to. The type is reported by its "
+                       "code because its name and unit are not established.",
+        "author": "@Slicezer, @obisagituya",
+        "creation_date": "2026-12-15",
+        "last_update_date": "2026-12-15",
+        "requirements": "none",
+        "category": "Health & Fitness",
+        "notes": "Reads samples whose data_type is 9 and that have a row in "
+                 "quantity_samples, an objects row and a data_provenances record, the "
+                 "same joins as Health - Steps and Health - Flights Climbed. Value (as "
+                 "stored) is quantity_samples.quantity without conversion. The name of "
+                 "type 9 and the unit of the stored value are not established here, so "
+                 "neither is given. On the one image tested, unit_strings held no rows, "
+                 "so no original unit was stored to read a unit from. On that image all "
+                 "451 type 9 samples had a quantity_samples row, an objects row and a "
+                 "data_provenances record, so none was left out, and every objects.type "
+                 "was 1. A sample missing any of those rows is not reported. Start Time "
+                 "and End Time are read as Cocoa seconds (from 2001-01-01 UTC), which "
+                 "rests on their range, and are shown in UTC. Duration is end minus start "
+                 "in seconds. Device ID is the origin product type from data_provenances "
+                 "and Device Model is the model it maps to. Rows are ordered by start "
+                 "time, then data_id.",
+        "paths": ("*Health/healthdb_secure.sqlite*",),
+        "output_types": "standard",
+        "artifact_icon": "activity",
+        "sample_data": {
+            "iphone14plus_ios18": "ios18.0 | 451 rows"
+        }
+    },
+
     "health_distance_walking_running": {
         "name": "Health - Walking + Running Distance",
         "description": "Walking and running distance samples from the samples table of "
@@ -461,7 +496,7 @@ __artifacts_v2__ = {
                        "kilometers and miles, duration and the writing device's id and model.",
         "author": "@AlexisBrignoni, Claude",
         "creation_date": "2026-09-25",
-        "last_update_date": "2026-11-21",
+        "last_update_date": "2026-12-15",
         "requirements": "none",
         "category": "Health & Fitness",
         "notes": "The type code, unit and joins were derived independently from the store's schema, "
@@ -792,7 +827,180 @@ __artifacts_v2__ = {
             "jess_ios15": "iOS 15.0.2 | 0 rows",
             "magnet_ios16": "iOS 16.1.1 | 0 rows",
         }
-    }
+    },
+    "health_active_energy": {
+        "name": "Health - Active Energy Burned",
+        "description": "Active energy samples (samples.data_type 10) from healthdb_secure.sqlite, "
+                       "with start and end, value, unit, device model, software version, time zone "
+                       "and when the sample was added to Health.",
+        "author": "@obisagituya, Claude",
+        "creation_date": "2026-12-15",
+        "last_update_date": "2026-12-15",
+        "requirements": "none",
+        "category": "Health & Fitness",
+        "notes": "Reads samples whose data_type is 10 and that have a row in quantity_samples. "
+                 "The database names the type itself: on iphone14plus_ios18 the shared_summaries "
+                 "rows whose name contains HKQuantityTypeIdentifierActiveEnergyBurned are linked in "
+                 "shared_summary_object_types to object_type 10, and no other summary is. "
+                 "The store holds no unit: quantity_samples.original_unit is NULL on every "
+                 "row of that image. The unit shown is the HealthKit canonical unit for an energy "
+                 "type, kcal, which HKUnit.h defines as 4184 J; the HKTypeIdentifiers.h of the "
+                 "macOS 13.3 SDK says only 'Energy, Cumulative' for this identifier, so kcal is "
+                 "taken from Health - Workouts, which labels the same type in kcal, and is "
+                 "consistent with the resting energy of that image, which came to about 1,450 "
+                 "per full day. Value is as stored. Device Model is the model that the origin "
+                 "product type in data_provenances maps to, Software Version is its "
+                 "source_version and Timezone its tz_name. Timestamp added to Health is "
+                 "objects.creation_date. Metadata lists the metadata_values rows of the sample as "
+                 "key=value and is empty when there are none. Data Type, Data Type ID and Unit hold one "
+                 "value in this artifact by design, so that the Health quantity artifacts share one column "
+                 "layout. On iphone14plus_ios18 Device Model, Software Version and Timezone were also "
+                 "uniform, because every sample came from one origin product type and one source version. "
+                 "Metadata was empty on every type 10, 182, 187 and 188 sample of that image, and is kept "
+                 "so a database that carries metadata for them shows it.",
+        "paths": ("*Health/healthdb_secure.sqlite*",),
+        "output_types": "standard",
+        "artifact_icon": "flame",
+        "sample_data": {
+            "iphone14plus_ios18": "iOS 18.0 | 60 rows",
+        }
+    },
+    "health_walking_double_support": {
+        "name": "Health - Walking Double Support Percentage",
+        "description": "Walking double support samples (samples.data_type 182) from "
+                       "healthdb_secure.sqlite, with start and end, value, unit, device model, "
+                       "software version, time zone and when the sample was added to Health.",
+        "author": "@obisagituya, Claude",
+        "creation_date": "2026-12-15",
+        "last_update_date": "2026-12-15",
+        "requirements": "none",
+        "category": "Health & Fitness",
+        "notes": "Reads samples whose data_type is 182 and that have a row in quantity_samples. "
+                 "The database names the type itself: on iphone14plus_ios18 the shared_summaries "
+                 "rows whose name contains HKQuantityTypeIdentifierWalkingDoubleSupportPercentage "
+                 "are linked in shared_summary_object_types to object_type 182, and no other "
+                 "summary is. The store holds no unit: quantity_samples.original_unit is NULL on "
+                 "every row of that image. HKTypeIdentifiers.h of the macOS 13.3 SDK describes the "
+                 "identifier as 'Scalar(Percent, 0.0 - 1.0)', and the stored values lie between "
+                 "0 and 1, so Value is a fraction and is shown as stored, not multiplied by 100. "
+                 "Apple's description of these iPhone mobility metrics is quoted in Walking Bouts "
+                 "(locationd). On iphone14plus_ios18 every type 182 sample has a type 187 and a "
+                 "type 188 sample with exactly the same start and end. Device Model, Software "
+                 "Version, Timezone, Timestamp added to Health and Metadata are read as in Health - "
+                 "Active Energy Burned. Data Type, Data Type ID and Unit hold one value in this artifact "
+                 "by design, so that the Health quantity artifacts share one column layout. On "
+                 "iphone14plus_ios18 Device Model, Software Version and Timezone were also uniform, "
+                 "because every sample came from one origin product type and one source version. Metadata "
+                 "was empty on every type 10, 182, 187 and 188 sample of that image, and is kept so a "
+                 "database that carries metadata for them shows it.",
+        "paths": ("*Health/healthdb_secure.sqlite*",),
+        "output_types": "standard",
+        "artifact_icon": "walk",
+        "sample_data": {
+            "iphone14plus_ios18": "iOS 18.0 | 22 rows",
+        }
+    },
+    "health_walking_speed": {
+        "name": "Health - Walking Speed",
+        "description": "Walking speed samples (samples.data_type 187) from healthdb_secure.sqlite, "
+                       "with start and end, value, unit, device model, software version, time zone "
+                       "and when the sample was added to Health.",
+        "author": "@obisagituya, Claude",
+        "creation_date": "2026-12-15",
+        "last_update_date": "2026-12-15",
+        "requirements": "none",
+        "category": "Health & Fitness",
+        "notes": "Reads samples whose data_type is 187 and that have a row in quantity_samples. "
+                 "The database names the type itself: on iphone14plus_ios18 the shared_summaries "
+                 "rows whose name contains HKQuantityTypeIdentifierWalkingSpeed are linked in "
+                 "shared_summary_object_types to object_type 187, and no other summary is. The "
+                 "store holds no unit: quantity_samples.original_unit is NULL on every row of that "
+                 "image. The unit shown, m/s, is the one HKTypeIdentifiers.h of the macOS 13.3 SDK "
+                 "gives for this identifier. Value is as stored. Device Model, Software Version, "
+                 "Timezone, Timestamp added to Health and Metadata are read as in Health - Active "
+                 "Energy Burned. Data Type, Data Type ID and Unit hold one value in this artifact by "
+                 "design, so that the Health quantity artifacts share one column layout. On "
+                 "iphone14plus_ios18 Device Model, Software Version and Timezone were also uniform, "
+                 "because every sample came from one origin product type and one source version. Metadata "
+                 "was empty on every type 10, 182, 187 and 188 sample of that image, and is kept so a "
+                 "database that carries metadata for them shows it.",
+        "paths": ("*Health/healthdb_secure.sqlite*",),
+        "output_types": "standard",
+        "artifact_icon": "walk",
+        "sample_data": {
+            "iphone14plus_ios18": "iOS 18.0 | 23 rows",
+        }
+    },
+    "health_walking_step_length": {
+        "name": "Health - Walking Step Length",
+        "description": "Walking step length samples (samples.data_type 188) from "
+                       "healthdb_secure.sqlite, with start and end, value, unit, device model, "
+                       "software version, time zone and when the sample was added to Health.",
+        "author": "@obisagituya, Claude",
+        "creation_date": "2026-12-15",
+        "last_update_date": "2026-12-15",
+        "requirements": "none",
+        "category": "Health & Fitness",
+        "notes": "Reads samples whose data_type is 188 and that have a row in quantity_samples. "
+                 "The database names the type itself: on iphone14plus_ios18 the shared_summaries "
+                 "rows whose name contains HKQuantityTypeIdentifierWalkingStepLength are linked in "
+                 "shared_summary_object_types to object_type 188, and no other summary is. The "
+                 "store holds no unit: quantity_samples.original_unit is NULL on every row of that "
+                 "image. HKTypeIdentifiers.h of the macOS 13.3 SDK gives only 'Length' for this "
+                 "identifier. The unit shown, m, is the one Walking Bouts (locationd) takes from "
+                 "Apple's mobility metrics paper, and Health - Walking + Running Distance reports "
+                 "the canonical length unit as m. Value is as stored. Device Model, Software "
+                 "Version, Timezone, Timestamp added to Health and Metadata are read as in Health - "
+                 "Active Energy Burned. Data Type, Data Type ID and Unit hold one value in this artifact "
+                 "by design, so that the Health quantity artifacts share one column layout. On "
+                 "iphone14plus_ios18 Device Model, Software Version and Timezone were also uniform, "
+                 "because every sample came from one origin product type and one source version. Metadata "
+                 "was empty on every type 10, 182, 187 and 188 sample of that image, and is kept so a "
+                 "database that carries metadata for them shows it.",
+        "paths": ("*Health/healthdb_secure.sqlite*",),
+        "output_types": "standard",
+        "artifact_icon": "ruler-measure",
+        "sample_data": {
+            "iphone14plus_ios18": "iOS 18.0 | 23 rows",
+        }
+    },
+    "health_walking_asymmetry": {
+        "name": "Health - Walking Asymmetry Percentage",
+        "description": "Walking asymmetry samples (samples.data_type 194) from "
+                       "healthdb_secure.sqlite, with start and end, value, unit, device model, "
+                       "software version, time zone, when the sample was added to Health and the "
+                       "device placement side held in its metadata.",
+        "author": "@obisagituya, Claude",
+        "creation_date": "2026-12-15",
+        "last_update_date": "2026-12-15",
+        "requirements": "none",
+        "category": "Health & Fitness",
+        "notes": "Reads samples whose data_type is 194 and that have a row in quantity_samples. "
+                 "The database names the type itself: on iphone14plus_ios18 the shared_summaries "
+                 "rows whose name contains HKQuantityTypeIdentifierWalkingAsymmetryPercentage are "
+                 "linked in shared_summary_object_types to object_type 194, and no other summary "
+                 "is. The store holds no unit: quantity_samples.original_unit is NULL on every row "
+                 "of that image. HKTypeIdentifiers.h of the macOS 13.3 SDK describes the identifier "
+                 "as 'Scalar(Percent, 0.0 - 1.0)', and the stored values lie between 0 and 1, so "
+                 "Value is a fraction and is shown as stored. On iphone14plus_ios18 every type 194 "
+                 "sample carries the metadata key HKMetadataKeyDevicePlacementSide and no sample of "
+                 "another type carries any metadata. HKMetadata.h of the macOS 13.3 SDK says this "
+                 "key is expected to be written for Walking Asymmetry Percentage and holds an "
+                 "HKDevicePlacementSide value: 0 Unknown, 1 Left, 2 Right, 3 Central. The name is "
+                 "added after the stored number; a number outside 0 to 3 is shown as stored. Device "
+                 "Model, Software Version, Timezone and Timestamp added to Health are read as in "
+                 "Health - Active Energy Burned. Data Type, Data Type ID and Unit hold one value in this "
+                 "artifact by design, so that the Health quantity artifacts share one column layout. On "
+                 "iphone14plus_ios18 Device Model, Software Version and Timezone were also uniform, "
+                 "because every sample came from one origin product type and one source version. Metadata "
+                 "held the placement key on every row of that image.",
+        "paths": ("*Health/healthdb_secure.sqlite*",),
+        "output_types": "standard",
+        "artifact_icon": "walk",
+        "sample_data": {
+            "iphone14plus_ios18": "iOS 18.0 | 14 rows",
+        }
+    },
 }
 
 import math
@@ -1161,6 +1369,130 @@ def _health_sample_records(con, data_type):
                    'series_min': None, 'series_max': None, 'declared': '', 'points_read': '',
                    'status': '', 'series_location': None}
 
+# ---------------------------------------------------------------------------
+# Shared helpers for decoding Health samples by data_type.
+#
+# It reuses helpers already in that file (_health_has_table, _health_columns)
+# and the imports already at its top (get_sqlite_db_records, convert_cocoa_core_data_ts_to_utc). No new imports.
+#
+# Rules followed here:
+#   - No data_type is given a name.
+#   - Stored units are listed only for types whose unit health.py already
+#     documents in its artifact notes.
+#   - Every function tolerates missing tables or columns.
+# ---------------------------------------------------------------------------
+
+# Unit of quantity_samples.quantity (the stored value), only where health.py's
+# artifact notes establish it: type 8 stores meters, type 12 is count.
+# Type 7 is left out because those notes do not state its unit.
+_HEALTH_STORED_UNITS = {8: 'm', 12: 'count'}
+
+def _health_type_counts(con):
+    """Row count per data_type in samples: {data_type: count}.
+
+    Used to check that the decoded rows add up to the database total.
+    """
+    if not _health_has_table(con, 'samples'):
+        return {}
+    return {data_type: number for data_type, number in con.execute(
+        'SELECT data_type, COUNT(*) FROM samples GROUP BY data_type')}
+
+def _health_unit_lookup(con):
+    """unit_strings as {ROWID: unit_string}, empty when the table or column is absent."""
+    if not _health_has_table(con, 'unit_strings'):
+        return {}
+    if 'unit_string' not in _health_columns(con, 'unit_strings'):
+        return {}
+    return {rowid: text or '' for rowid, text in con.execute(
+        'SELECT ROWID, unit_string FROM unit_strings')}
+
+
+def _health_original_unit(original_unit_id, unit_lookup):
+    """Unit of quantity_samples.original_quantity, or '' when none is stored.
+
+    This describes the original value only. The stored quantity can be in a
+    different unit (type 8 stores meters even when the original unit is km),
+    so never use this for the stored value.
+    """
+    if original_unit_id is None:
+        return ''
+    return unit_lookup.get(original_unit_id, '')
+
+
+def _health_stored_unit(data_type):
+    """Unit of quantity_samples.quantity, or '' when it is not established."""
+    return _HEALTH_STORED_UNITS.get(data_type, '')
+
+
+def _health_model(context, cache, product_type):
+    """Device model for an origin product type, looked up once per distinct value."""
+    if product_type not in cache:
+        cache[product_type] = context.lookup_metadata('apple_device_id_to_model', product_type)
+    return cache[product_type]
+
+
+def _health_quantity_query(data_type, ordered=False):
+    """Query for the samples of one data_type that have a quantity row.
+
+    Columns: start_date, end_date, quantity, duration (seconds), origin_product_type.
+    A sample needs a quantity_samples row, an objects row and a data_provenances
+    record to appear. Set ordered=True only for an artifact whose existing query
+    already has an ORDER BY, so that refactoring it keeps its row order.
+    """
+    order = ' ORDER BY samples.start_date, samples.data_id' if ordered else ''
+    return f'''
+    SELECT
+        samples.start_date,
+        samples.end_date,
+        quantity_samples.quantity,
+        samples.end_date - samples.start_date,
+        data_provenances.origin_product_type
+    FROM samples
+    JOIN quantity_samples ON quantity_samples.data_id = samples.data_id
+    JOIN objects ON objects.data_id = samples.data_id
+    JOIN data_provenances ON data_provenances.ROWID = objects.provenance
+    WHERE samples.data_type = {int(data_type)}{order}
+    '''
+
+
+def _health_quantity_rows(context, data_source, data_type, ordered=False):
+    """Decoded rows of one quantity data_type, one tuple per sample:
+    (start UTC, end UTC, quantity as stored, duration in seconds, device id, device model).
+
+    The query runs once. The model lookup is cached per distinct device id.
+    """
+    models = {}
+    rows = []
+    for record in get_sqlite_db_records(data_source, _health_quantity_query(data_type, ordered)):
+        rows.append((
+            convert_cocoa_core_data_ts_to_utc(record[0]),
+            convert_cocoa_core_data_ts_to_utc(record[1]),
+            record[2], record[3], record[4],
+            _health_model(context, models, record[4])))
+    return rows
+
+
+def _health_coverage(con, data_type):
+    """How many samples of a data_type survive each join of _health_quantity_query.
+
+    Returns {'samples', 'with_quantity', 'with_object', 'with_provenance', 'reported'},
+    or None when a needed table is missing. 'reported' is what the query returns,
+    and samples - reported is how many rows are silently dropped.
+    """
+    needed = ('samples', 'quantity_samples', 'objects', 'data_provenances')
+    if not all(_health_has_table(con, table) for table in needed):
+        return None
+    row = con.execute('''
+        SELECT COUNT(*), COUNT(q.data_id), COUNT(o.data_id), COUNT(p.ROWID),
+            SUM(CASE WHEN q.data_id IS NOT NULL AND o.data_id IS NOT NULL
+                AND p.ROWID IS NOT NULL THEN 1 ELSE 0 END)
+        FROM samples s
+        LEFT JOIN quantity_samples q ON q.data_id = s.data_id
+        LEFT JOIN objects o ON o.data_id = s.data_id
+        LEFT JOIN data_provenances p ON p.ROWID = o.provenance
+        WHERE s.data_type = ?''', (int(data_type),)).fetchone()
+    return {'samples': row[0], 'with_quantity': row[1], 'with_object': row[2],
+            'with_provenance': row[3], 'reported': row[4] or 0}
 
 @artifact_processor
 def health_workouts(context):
@@ -1737,34 +2069,12 @@ def health_achievements(context):
 def health_steps(context):
     """ See artifact description """
     data_source = context.get_source_file_path('healthdb_secure.sqlite')
-    data_list = []
-
-    query = '''
-    SELECT
-        samples.start_date AS "Start Date",
-        samples.end_date AS "End Date",
-        quantity_samples.quantity AS "Steps",
-        (samples.end_date - samples.start_date) AS "Duration (Seconds)",
-        data_provenances.origin_product_type AS "Device"
-    FROM samples, quantity_samples, data_provenances, objects
-    WHERE samples.data_type = 7
-    AND samples.data_id = quantity_samples.data_id
-    AND samples.data_id = objects.data_id
-    AND objects.provenance = data_provenances.rowid
-    '''
 
     data_headers = (
         ('Start Time', 'datetime'), ('End Time', 'datetime'), 'Steps',
         'Duration (Seconds)', 'Device ID', 'Device Model')
 
-    db_records = get_sqlite_db_records(data_source, query)
-
-    for record in db_records:
-        start_timestamp = convert_cocoa_core_data_ts_to_utc(record[0])
-        end_timestamp = convert_cocoa_core_data_ts_to_utc(record[1])
-        hardware = context.lookup_metadata('apple_device_id_to_model', record[4])
-        data_list.append((start_timestamp, end_timestamp, record[2], record[3],
-                          record[4], hardware))
+    data_list = _health_quantity_rows(context, data_source, 7)
 
     return data_headers, data_list, data_source
 
@@ -1775,37 +2085,30 @@ def health_distance_walking_running(context):
     data_source = context.get_source_file_path('healthdb_secure.sqlite')
     data_list = []
 
-    query = '''
-    SELECT
-        samples.start_date,
-        samples.end_date,
-        quantity_samples.quantity,
-        samples.end_date - samples.start_date,
-        data_provenances.origin_product_type
-    FROM samples
-    JOIN quantity_samples ON quantity_samples.data_id = samples.data_id
-    JOIN objects ON objects.data_id = samples.data_id
-    JOIN data_provenances ON data_provenances.ROWID = objects.provenance
-    WHERE samples.data_type = 8
-    ORDER BY samples.start_date, samples.data_id
-    '''
-
     data_headers = (
         ('Start Time', 'datetime'), ('End Time', 'datetime'), 'Distance (Meters)',
         'Distance (Kilometers)', 'Distance (Miles)', 'Duration (Seconds)',
         'Device ID', 'Device Model')
 
-    db_records = get_sqlite_db_records(data_source, query)
-
-    for record in db_records:
-        start_timestamp = convert_cocoa_core_data_ts_to_utc(record[0])
-        end_timestamp = convert_cocoa_core_data_ts_to_utc(record[1])
-        meters = record[2]
+    for start, end, meters, duration, device_id, device_model in _health_quantity_rows(
+            context, data_source, 8, ordered=True):
         kilometers = round(meters / 1000, 3) if meters is not None else None
         miles = round(meters / 1609.344, 3) if meters is not None else None
-        hardware = context.lookup_metadata('apple_device_id_to_model', record[4])
-        data_list.append((start_timestamp, end_timestamp, meters, kilometers, miles,
-                          record[3], record[4], hardware))
+        data_list.append((start, end, meters, kilometers, miles, duration,
+                          device_id, device_model))
+
+    return data_headers, data_list, data_source
+
+@artifact_processor
+def health_quantity_samples_type_9(context):
+    """ See artifact description """
+    data_source = context.get_source_file_path('healthdb_secure.sqlite')
+
+    data_headers = (
+        ('Start Time', 'datetime'), ('End Time', 'datetime'), 'Value (as stored)',
+        'Duration (Seconds)', 'Device ID', 'Device Model')
+
+    data_list = _health_quantity_rows(context, data_source, 9, ordered=True)
 
     return data_headers, data_list, data_source
 
@@ -2300,3 +2603,126 @@ def health_flights_climbed(context):
                           record[4], hardware))
 
     return data_headers, data_list, data_source
+
+
+# Data types 10, 182, 187, 188 and 194. The names come from the shared_summaries rows that
+# the artifact notes describe. The units are not stored in the database; the artifact notes
+# give their sources.
+_HEALTH_NAMED_TYPES = {
+    10: ('Active Energy Burned', 'kcal'),
+    182: ('Walking Double Support Percentage', 'fraction (0.0 - 1.0)'),
+    187: ('Walking Speed', 'm/s'),
+    188: ('Walking Step Length', 'm'),
+    194: ('Walking Asymmetry Percentage', 'fraction (0.0 - 1.0)')}
+# HKDevicePlacementSide in HKMetadata.h of the macOS 13.3 SDK.
+_HEALTH_PLACEMENT_SIDE_KEY = 'HKMetadataKeyDevicePlacementSide'
+_HEALTH_PLACEMENT_SIDES = {0: 'Unknown', 1: 'Left', 2: 'Right', 3: 'Central'}
+
+_HEALTH_NAMED_HEADERS = (
+    ('Start Timestamp', 'datetime'), ('End Timestamp', 'datetime'), 'Data Type',
+    'Data Type ID', 'Value', 'Unit', 'Device Model', 'Software Version', 'Timezone',
+    ('Timestamp added to Health', 'datetime'), 'Metadata')
+
+
+def _health_metadata_cell(items):
+    """Metadata of one sample as key=value; the placement side also gets Apple's name."""
+    shown = []
+    for key, value, number in items:
+        if isinstance(number, (int, float)) and float(number).is_integer():
+            value = int(number)
+        if key == _HEALTH_PLACEMENT_SIDE_KEY and value in _HEALTH_PLACEMENT_SIDES:
+            value = f'{value} ({_HEALTH_PLACEMENT_SIDES[value]})'
+        shown.append(f'{key}={value}')
+    return '; '.join(shown)
+
+
+def _health_named_quantity_rows(context, data_source, data_type):
+    """One row per sample of a named quantity type, in _HEALTH_NAMED_HEADERS order.
+
+    Unlike _health_quantity_rows this keeps a sample whose objects row or provenance record
+    is missing, with those cells empty, and it adds the software version, time zone, the
+    time the sample was added to Health and the sample's metadata.
+    """
+    name, unit = _HEALTH_NAMED_TYPES[data_type]
+    con, _attached = _health_open(data_source, None)
+    if con is None:
+        return []
+    try:
+        if not (_health_has_table(con, 'samples') and _health_has_table(con, 'quantity_samples')):
+            return []
+        has_objects = _health_has_table(con, 'objects')
+        has_provenance = _health_has_table(con, 'data_provenances')
+        object_columns = _health_columns(con, 'objects') if has_objects else []
+        provenance_columns = _health_columns(con, 'data_provenances') if has_provenance else []
+        joins = ''
+        if has_objects:
+            joins += ' LEFT JOIN objects o ON o.data_id = s.data_id'
+            if has_provenance:
+                joins += ' LEFT JOIN data_provenances p ON p.ROWID = o."provenance"' \
+                    if 'provenance' in object_columns else ''
+        query = f'''
+        SELECT s.data_id, s.start_date, s.end_date, q.quantity,
+            {_health_field(provenance_columns, 'origin_product_type', 'p')},
+            {_health_field(provenance_columns, 'source_version', 'p')},
+            {_health_field(provenance_columns, 'tz_name', 'p')},
+            {_health_field(object_columns, 'creation_date', 'o')}
+        FROM samples s JOIN quantity_samples q ON q.data_id = s.data_id{joins}
+        WHERE s.data_type = {int(data_type)}
+        ORDER BY s.start_date, s.data_id
+        '''
+        metadata = _health_metadata(con, data_type)
+        models = {}
+        rows = []
+        for data_id, start, end, quantity, product_type, version, timezone, added in \
+                con.execute(query).fetchall():
+            rows.append((
+                convert_cocoa_core_data_ts_to_utc(start), convert_cocoa_core_data_ts_to_utc(end),
+                name, data_type, quantity, unit, _health_model(context, models, product_type),
+                version, timezone, convert_cocoa_core_data_ts_to_utc(added),
+                _health_metadata_cell(metadata.get(data_id, []))))
+        return rows
+    except sqlite3.Error as ex:
+        logfunc(f'Could not read Health data type {data_type}: {ex}')
+        return []
+    finally:
+        con.close()
+
+
+@artifact_processor
+def health_active_energy(context):
+    """ See artifact description """
+    data_source = context.get_source_file_path('healthdb_secure.sqlite')
+    return _HEALTH_NAMED_HEADERS, _health_named_quantity_rows(context, data_source, 10), \
+        data_source
+
+
+@artifact_processor
+def health_walking_double_support(context):
+    """ See artifact description """
+    data_source = context.get_source_file_path('healthdb_secure.sqlite')
+    return _HEALTH_NAMED_HEADERS, _health_named_quantity_rows(context, data_source, 182), \
+        data_source
+
+
+@artifact_processor
+def health_walking_speed(context):
+    """ See artifact description """
+    data_source = context.get_source_file_path('healthdb_secure.sqlite')
+    return _HEALTH_NAMED_HEADERS, _health_named_quantity_rows(context, data_source, 187), \
+        data_source
+
+
+@artifact_processor
+def health_walking_step_length(context):
+    """ See artifact description """
+    data_source = context.get_source_file_path('healthdb_secure.sqlite')
+    return _HEALTH_NAMED_HEADERS, _health_named_quantity_rows(context, data_source, 188), \
+        data_source
+
+
+@artifact_processor
+def health_walking_asymmetry(context):
+    """ See artifact description """
+    data_source = context.get_source_file_path('healthdb_secure.sqlite')
+    return _HEALTH_NAMED_HEADERS, _health_named_quantity_rows(context, data_source, 194), \
+        data_source
